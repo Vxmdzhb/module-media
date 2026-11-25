@@ -24,6 +24,7 @@
 <h3>{{lbl_list_heading}}</h3>
 {{^has_media}}<p><em>{{lbl_none}}</em></p>{{/has_media}}
 {{#has_media}}
+<div class="table-scroll" tabindex="0" role="region" aria-label="{{table_scroll_label}}">
 <table class="table">
   <thead><tr>
     <th style="text-align:left">{{lbl_col_preview}}</th>
@@ -68,5 +69,6 @@
   {{/media}}
   </tbody>
 </table>
+</div>
 {{/has_media}}
 {{/admin_forbidden}}
