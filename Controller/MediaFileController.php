@@ -10,6 +10,7 @@ use AstrX\Result\DiagnosticsCollector;
 use AstrX\Result\Result;
 use AstrX\Routing\CurrentUrl;
 use AstrX\Kernel\AbstractController;
+use AstrX\Kernel\ReadsPathSegments;
 
 /**
  * Raw media-file endpoint — no template wrapping (page template=0).
@@ -29,7 +30,7 @@ use AstrX\Kernel\AbstractController;
  * pages. The module is still gated as a whole — if it is disabled the core
  * ModulePageGuard 404s this page before the controller ever runs.
  */
-final class MediaFileController extends AbstractController
+final class MediaFileController extends AbstractController implements ReadsPathSegments
 {
     private const string NAME_PATTERN = '/^[a-z0-9][a-z0-9-]{0,79}\.(?:jpg|png|gif|webp)$/';
 

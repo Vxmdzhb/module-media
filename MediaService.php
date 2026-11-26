@@ -249,8 +249,9 @@ final class MediaService
             if ($locale !== '') {
                 $path .= '/' . rawurlencode($locale);
             }
+            // The media page reads the file name as its first segment.
             $path .= '/' . rawurlencode($slug);
-            return $path . '?name=' . rawurlencode($name);
+            return $path . '/' . rawurlencode($name);
         }
 
         $q = [];
