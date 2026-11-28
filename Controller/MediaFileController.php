@@ -55,30 +55,26 @@ final class MediaFileController extends AbstractController implements ReadsPathS
         $name = strtolower(trim($name));
 
         if ($name === '' || preg_match(self::NAME_PATTERN, $name) !== 1) {
-            http_response_code(404);
-            exit;
+            return $this->notFound();
         }
 
         $result = $this->repo->byName($name);
         $row    = $result->isOk() ? $result->unwrap() : null;
         if (!is_array($row)) {
-            http_response_code(404);
-            exit;
+            return $this->notFound();
         }
 
         $stored = self::mStr($row, 'name');
         $mime   = self::mStr($row, 'mime');
         // Re-validate the stored name (defence in depth) and whitelist the MIME.
         if (preg_match(self::NAME_PATTERN, $stored) !== 1 || !in_array($mime, self::ALLOWED_MIMES, true)) {
-            http_response_code(404);
-            exit;
+            return $this->notFound();
         }
 
         $dir  = $this->config->uploadDir();
         $path = $dir . '/' . $stored;
         if ($dir === '' || !is_file($path)) {
-            http_response_code(404);
-            exit;
+            return $this->notFound();
         }
 
         $size = @filesize($path);

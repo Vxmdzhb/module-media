@@ -27,36 +27,36 @@
 <div class="table-scroll" tabindex="0" role="region" aria-label="{{table_scroll_label}}">
 <table class="table">
   <thead><tr>
-    <th style="text-align:left">{{lbl_col_preview}}</th>
-    <th style="text-align:left">{{lbl_col_name}}</th>
-    <th style="text-align:left">{{lbl_col_size}}</th>
-    <th style="text-align:left">{{lbl_col_dims}}</th>
-    <th style="text-align:left">{{lbl_col_embed}}</th>
-    <th style="text-align:left">{{lbl_col_actions}}</th>
+    <th class="tl">{{lbl_col_preview}}</th>
+    <th class="tl">{{lbl_col_name}}</th>
+    <th class="tl">{{lbl_col_size}}</th>
+    <th class="tl">{{lbl_col_dims}}</th>
+    <th class="tl">{{lbl_col_embed}}</th>
+    <th class="tl">{{lbl_col_actions}}</th>
   </tr></thead>
   <tbody>
   {{#media}}
   <tr>
-    <td><a href="{{url}}"><img src="{{url}}" alt="{{orig_name}}" style="max-width:96px;max-height:96px" loading="lazy" referrerpolicy="no-referrer"></a></td>
+    <td><a href="{{url}}"><img class="thumb96" src="{{url}}" alt="{{orig_name}}" loading="lazy" referrerpolicy="no-referrer"></a></td>
     <td><code>{{name}}</code><br><small>{{orig_name}}</small></td>
     <td>{{size}}</td>
     <td>{{dims}}</td>
     <td>
       <small>{{lbl_embed_hint}}</small><br>
-      <input type="text" class="input" style="width:100%;box-sizing:border-box" value="{{embed}}" readonly>
+      <input type="text" class="input wide" value="{{embed}}" readonly aria-label="{{lbl_col_embed}}">
     </td>
     <td>
       <a href="{{url}}" class="input">{{lbl_view}}</a>
-      <form method="POST" action="{{form_action}}" style="display:inline">
+      <form class="inline" method="POST" action="{{form_action}}">
         <input type="hidden" name="prg_id" value="{{prg_id}}">
         <input type="hidden" name="_csrf"  value="{{csrf_token}}">
         {{&sid_input}}
         <input type="hidden" name="action" value="rename">
         <input type="hidden" name="id"     value="{{id}}">
-        <label>{{lbl_rename}} <input type="text" name="name" value="{{base}}" class="input" style="width:8em"></label>
+        <label>{{lbl_rename}} <input type="text" name="name" value="{{base}}" class="input w8"></label>
         <button type="submit" class="input">{{lbl_rename_btn}}</button>
       </form>
-      <form method="POST" action="{{form_action}}" style="display:inline">
+      <form class="inline" method="POST" action="{{form_action}}">
         <input type="hidden" name="prg_id" value="{{prg_id}}">
         <input type="hidden" name="_csrf"  value="{{csrf_token}}">
         {{&sid_input}}
